@@ -14,6 +14,6 @@ Date: 2026-12-10. Decided by Polina. These override the matching open decisions 
 | V1-08 | Viewer collapse | Collapse/expand is available in the public viewer (presentation only). | DEC-06, VIEW-03 |
 | V1-09 | Relationship types | v1 shows birth parents only. **Adoptive relationships are a confirmed later requirement** (e.g. Foxglove's adopted child Apple, ex-adoptive father Rhyolite) and must be added in a later version. | DEC-11 (partially) |
 | V1-10 | Hosting and publishing | Neocities free plan; `.json` and `.js` uploads are allowed. The site repo (github.com/taivy/otwip) syncs `site/` to Neocities on push to main and every 30 minutes, so committing the data file publishes it. | EDIT-05, DEC-07 |
-| V1-11 | Technology | React Flow is acceptable if compiled to a static JS bundle. Choose by a short trial against plain JS + SVG. | DEC-10 |
+| V1-11 | Technology | React Flow is acceptable if compiled to a static JS bundle. Choose by a short trial of the §6.2 candidates (family-chart, ELK.js + vanilla SVG, React Flow; BALKAN FamilyTreeJS and GoJS dropped by Polina on 2026-12-12 because they need a license) against the §9 hard cases; candidates screened out early (e.g. license) are recorded with the reason. | DEC-10 |
 
 Site facts found on inspection: prologue and epilogue are separate casts (55 and 64 characters, no shared names). Only Foxglove and Rhinestone have profile pages so far, so tree-to-profile links must handle missing pages.
