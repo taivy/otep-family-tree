@@ -1,0 +1,848 @@
+{
+  "schemaVersion": 1,
+  "people": [
+    {
+      "id": "acorn",
+      "name": "Acorn",
+      "world": "epilogue"
+    },
+    {
+      "id": "albacore",
+      "name": "Albacore",
+      "world": "epilogue"
+    },
+    {
+      "id": "albacore-dad",
+      "name": "Albacore's dad",
+      "world": "epilogue"
+    },
+    {
+      "id": "albatross",
+      "name": "Albatross",
+      "world": "epilogue"
+    },
+    {
+      "id": "ametrine",
+      "name": "Ametrine",
+      "world": "epilogue"
+    },
+    {
+      "id": "ammonite",
+      "name": "Ammonite",
+      "world": "epilogue"
+    },
+    {
+      "id": "anatase",
+      "name": "Anatase",
+      "world": "epilogue"
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "world": "epilogue"
+    },
+    {
+      "id": "badger",
+      "name": "Badger",
+      "world": "epilogue"
+    },
+    {
+      "id": "batflower",
+      "name": "Batflower",
+      "world": "epilogue"
+    },
+    {
+      "id": "binturong",
+      "name": "Binturong",
+      "world": "epilogue"
+    },
+    {
+      "id": "bubbles",
+      "name": "Bubbles",
+      "world": "epilogue"
+    },
+    {
+      "id": "calabar",
+      "name": "Calabar",
+      "world": "epilogue"
+    },
+    {
+      "id": "carnelian",
+      "name": "Carnelian",
+      "world": "epilogue"
+    },
+    {
+      "id": "cattail",
+      "name": "Cattail",
+      "world": "epilogue"
+    },
+    {
+      "id": "cherry",
+      "name": "Cherry",
+      "world": "epilogue"
+    },
+    {
+      "id": "cinnamon",
+      "name": "Cinnamon",
+      "world": "epilogue"
+    },
+    {
+      "id": "citrine",
+      "name": "Citrine",
+      "world": "epilogue"
+    },
+    {
+      "id": "clementine",
+      "name": "Clementine",
+      "world": "epilogue"
+    },
+    {
+      "id": "crystal",
+      "name": "Crystal",
+      "world": "epilogue"
+    },
+    {
+      "id": "dingo",
+      "name": "Dingo",
+      "world": "epilogue"
+    },
+    {
+      "id": "doe",
+      "name": "Doe",
+      "world": "epilogue"
+    },
+    {
+      "id": "durian",
+      "name": "Durian",
+      "world": "epilogue"
+    },
+    {
+      "id": "fern",
+      "name": "Fern",
+      "world": "epilogue"
+    },
+    {
+      "id": "fig",
+      "name": "Fig",
+      "world": "epilogue"
+    },
+    {
+      "id": "foxglove",
+      "name": "Foxglove",
+      "world": "epilogue",
+      "image": "/epilogue/foxgICON.png",
+      "profile": "/epilogue/foxglove.html"
+    },
+    {
+      "id": "fullmoon",
+      "name": "Fullmoon",
+      "world": "epilogue"
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic",
+      "world": "epilogue"
+    },
+    {
+      "id": "ginger",
+      "name": "Ginger",
+      "world": "epilogue"
+    },
+    {
+      "id": "goathead",
+      "name": "Goathead",
+      "world": "epilogue"
+    },
+    {
+      "id": "hoot",
+      "name": "Hoot",
+      "world": "epilogue"
+    },
+    {
+      "id": "indigo",
+      "name": "Indigo",
+      "world": "epilogue"
+    },
+    {
+      "id": "jackal",
+      "name": "Jackal",
+      "world": "epilogue"
+    },
+    {
+      "id": "kobb",
+      "name": "Kobb",
+      "world": "epilogue"
+    },
+    {
+      "id": "larkspur",
+      "name": "Larkspur",
+      "world": "epilogue"
+    },
+    {
+      "id": "lavender",
+      "name": "Lavender",
+      "world": "epilogue"
+    },
+    {
+      "id": "mahi",
+      "name": "Mahi",
+      "world": "epilogue"
+    },
+    {
+      "id": "malachite",
+      "name": "Malachite",
+      "world": "epilogue"
+    },
+    {
+      "id": "marble",
+      "name": "Marble",
+      "world": "epilogue"
+    },
+    {
+      "id": "marigold",
+      "name": "Marigold",
+      "world": "epilogue"
+    },
+    {
+      "id": "milkweed",
+      "name": "Milkweed",
+      "world": "epilogue"
+    },
+    {
+      "id": "mulberry",
+      "name": "Mulberry",
+      "world": "epilogue"
+    },
+    {
+      "id": "nightshade",
+      "name": "Nightshade",
+      "world": "epilogue"
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "world": "epilogue"
+    },
+    {
+      "id": "onion",
+      "name": "Onion",
+      "world": "epilogue"
+    },
+    {
+      "id": "onion-first-partner",
+      "name": "Onion's first partner",
+      "world": "epilogue"
+    },
+    {
+      "id": "onyx",
+      "name": "Onyx",
+      "world": "epilogue"
+    },
+    {
+      "id": "opal",
+      "name": "Opal",
+      "world": "epilogue"
+    },
+    {
+      "id": "pearl",
+      "name": "Pearl",
+      "world": "epilogue"
+    },
+    {
+      "id": "pepper",
+      "name": "Pepper",
+      "world": "epilogue"
+    },
+    {
+      "id": "pigeon",
+      "name": "Pigeon",
+      "world": "epilogue"
+    },
+    {
+      "id": "rambutan",
+      "name": "Rambutan",
+      "world": "epilogue"
+    },
+    {
+      "id": "rhyolite",
+      "name": "Rhyolite",
+      "world": "epilogue"
+    },
+    {
+      "id": "ripple",
+      "name": "Ripple",
+      "world": "epilogue"
+    },
+    {
+      "id": "ripple-rambutan-first-child",
+      "name": "Ripple and Rambutan's first child",
+      "world": "epilogue"
+    },
+    {
+      "id": "salt",
+      "name": "Salt",
+      "world": "epilogue"
+    },
+    {
+      "id": "shale",
+      "name": "Shale",
+      "world": "epilogue"
+    },
+    {
+      "id": "snowbell",
+      "name": "Snowbell",
+      "world": "epilogue"
+    },
+    {
+      "id": "sumac",
+      "name": "Sumac",
+      "world": "epilogue"
+    },
+    {
+      "id": "sunflower",
+      "name": "Sunflower",
+      "world": "epilogue"
+    },
+    {
+      "id": "talc",
+      "name": "Talc",
+      "world": "epilogue"
+    },
+    {
+      "id": "target",
+      "name": "Target",
+      "world": "epilogue"
+    },
+    {
+      "id": "thorn",
+      "name": "Thorn",
+      "world": "epilogue"
+    },
+    {
+      "id": "turmeric",
+      "name": "Turmeric",
+      "world": "epilogue"
+    },
+    {
+      "id": "unknown-albacore-mother",
+      "name": "Unknown",
+      "world": "epilogue",
+      "unknown": true
+    },
+    {
+      "id": "unknown-cherry-sumac-father",
+      "name": "Unknown",
+      "world": "epilogue",
+      "unknown": true
+    },
+    {
+      "id": "unknown-marigold-partner",
+      "name": "Unknown",
+      "world": "epilogue",
+      "unknown": true
+    },
+    {
+      "id": "velvet",
+      "name": "Velvet",
+      "world": "epilogue"
+    },
+    {
+      "id": "vireo",
+      "name": "Vireo",
+      "world": "epilogue"
+    },
+    {
+      "id": "weaver",
+      "name": "Weaver",
+      "world": "epilogue"
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "world": "prologue"
+    },
+    {
+      "id": "azurite",
+      "name": "Azurite",
+      "world": "prologue"
+    },
+    {
+      "id": "basalt",
+      "name": "Basalt",
+      "world": "prologue"
+    },
+    {
+      "id": "basalt-raspberry-first-son",
+      "name": "Basalt and Raspberry's first son",
+      "world": "prologue"
+    },
+    {
+      "id": "bear",
+      "name": "Bear",
+      "world": "prologue"
+    },
+    {
+      "id": "bison",
+      "name": "Bison",
+      "world": "prologue"
+    },
+    {
+      "id": "blackberry",
+      "name": "Blackberry",
+      "world": "prologue"
+    },
+    {
+      "id": "canary",
+      "name": "Canary",
+      "world": "prologue"
+    },
+    {
+      "id": "cardinal",
+      "name": "Cardinal",
+      "world": "prologue"
+    },
+    {
+      "id": "coral",
+      "name": "Coral",
+      "world": "prologue"
+    },
+    {
+      "id": "cypress",
+      "name": "Cypress",
+      "world": "prologue"
+    },
+    {
+      "id": "datura",
+      "name": "Datura",
+      "world": "prologue"
+    },
+    {
+      "id": "echeveria",
+      "name": "Echeveria",
+      "world": "prologue"
+    },
+    {
+      "id": "echinops",
+      "name": "Echinops",
+      "world": "prologue"
+    },
+    {
+      "id": "eryx",
+      "name": "Eryx",
+      "world": "prologue"
+    },
+    {
+      "id": "eudialyte",
+      "name": "Eudialyte",
+      "world": "prologue"
+    },
+    {
+      "id": "fawn",
+      "name": "Fawn",
+      "world": "prologue"
+    },
+    {
+      "id": "ferret",
+      "name": "Ferret",
+      "world": "prologue"
+    },
+    {
+      "id": "glory",
+      "name": "Glory",
+      "world": "prologue"
+    },
+    {
+      "id": "hypericum",
+      "name": "Hypericum",
+      "world": "prologue"
+    },
+    {
+      "id": "hypericum-first-partner",
+      "name": "Hypericum's first partner",
+      "world": "prologue"
+    },
+    {
+      "id": "indicolite",
+      "name": "Indicolite",
+      "world": "prologue"
+    },
+    {
+      "id": "kunzite",
+      "name": "Kunzite",
+      "world": "prologue"
+    },
+    {
+      "id": "lammergeier",
+      "name": "Lammergeier",
+      "world": "prologue"
+    },
+    {
+      "id": "lilac",
+      "name": "Lilac",
+      "world": "prologue"
+    },
+    {
+      "id": "lychee",
+      "name": "Lychee",
+      "world": "prologue"
+    },
+    {
+      "id": "mamba",
+      "name": "Mamba",
+      "world": "prologue"
+    },
+    {
+      "id": "mantis",
+      "name": "Mantis",
+      "world": "prologue"
+    },
+    {
+      "id": "marmoset",
+      "name": "Marmoset",
+      "world": "prologue"
+    },
+    {
+      "id": "millipede",
+      "name": "Millipede",
+      "world": "prologue"
+    },
+    {
+      "id": "mink",
+      "name": "Mink",
+      "world": "prologue"
+    },
+    {
+      "id": "moose",
+      "name": "Moose",
+      "world": "prologue"
+    },
+    {
+      "id": "newmoon",
+      "name": "Newmoon",
+      "world": "prologue"
+    },
+    {
+      "id": "olive",
+      "name": "Olive",
+      "world": "prologue"
+    },
+    {
+      "id": "orca",
+      "name": "Orca",
+      "world": "prologue"
+    },
+    {
+      "id": "pebble",
+      "name": "Pebble",
+      "world": "prologue"
+    },
+    {
+      "id": "quartz",
+      "name": "Quartz",
+      "world": "prologue"
+    },
+    {
+      "id": "ram",
+      "name": "Ram",
+      "world": "prologue"
+    },
+    {
+      "id": "raspberry",
+      "name": "Raspberry",
+      "world": "prologue"
+    },
+    {
+      "id": "rhinestone",
+      "name": "Rhinestone",
+      "world": "prologue",
+      "image": "/prologue/rhineICON.png",
+      "profile": "/prologue/rhinestone.html"
+    },
+    {
+      "id": "ribcage",
+      "name": "Ribcage",
+      "world": "prologue"
+    },
+    {
+      "id": "salmon",
+      "name": "Salmon",
+      "world": "prologue"
+    },
+    {
+      "id": "septoria",
+      "name": "Septoria",
+      "world": "prologue"
+    },
+    {
+      "id": "shrike",
+      "name": "Shrike",
+      "world": "prologue"
+    },
+    {
+      "id": "sifaka",
+      "name": "Sifaka",
+      "world": "prologue"
+    },
+    {
+      "id": "slab",
+      "name": "Slab",
+      "world": "prologue"
+    },
+    {
+      "id": "spiderlily",
+      "name": "Spiderlily",
+      "world": "prologue"
+    },
+    {
+      "id": "stoat",
+      "name": "Stoat",
+      "world": "prologue"
+    },
+    {
+      "id": "tigerlily-stoat-mother",
+      "name": "Stoat and Tigerlily's mother",
+      "world": "prologue"
+    },
+    {
+      "id": "sunspot",
+      "name": "Sunspot",
+      "world": "prologue"
+    },
+    {
+      "id": "tigerlily",
+      "name": "Tigerlily",
+      "world": "prologue"
+    },
+    {
+      "id": "twig",
+      "name": "Twig",
+      "world": "prologue"
+    },
+    {
+      "id": "unknown-blackberry-mother",
+      "name": "Unknown",
+      "world": "prologue",
+      "unknown": true
+    },
+    {
+      "id": "unknown-tigerlily-stoat-father",
+      "name": "Unknown",
+      "world": "prologue",
+      "unknown": true
+    },
+    {
+      "id": "weevil",
+      "name": "Weevil",
+      "world": "prologue"
+    },
+    {
+      "id": "willow",
+      "name": "Willow",
+      "world": "prologue"
+    },
+    {
+      "id": "wishbone",
+      "name": "Wishbone",
+      "world": "prologue"
+    },
+    {
+      "id": "wisteria",
+      "name": "Wisteria",
+      "world": "prologue"
+    },
+    {
+      "id": "wolf",
+      "name": "Wolf",
+      "world": "prologue"
+    },
+    {
+      "id": "worm",
+      "name": "Worm",
+      "world": "prologue"
+    }
+  ],
+  "unions": [
+    {
+      "id": "u-albacore-parents",
+      "partners": [
+        "albacore-dad",
+        "unknown-albacore-mother"
+      ],
+      "children": [
+        "albacore"
+      ]
+    },
+    {
+      "id": "u-azurite-hypericum",
+      "partners": [
+        "azurite",
+        "hypericum"
+      ],
+      "children": [
+        "rhinestone",
+        "quartz"
+      ]
+    },
+    {
+      "id": "u-basalt-raspberry",
+      "partners": [
+        "basalt",
+        "raspberry"
+      ],
+      "children": [
+        "basalt-raspberry-first-son"
+      ]
+    },
+    {
+      "id": "u-binturong-citrine",
+      "partners": [
+        "binturong",
+        "citrine"
+      ],
+      "children": [
+        "anatase",
+        "marigold",
+        "calabar"
+      ]
+    },
+    {
+      "id": "u-calabar-goathead",
+      "partners": [
+        "calabar",
+        "goathead"
+      ],
+      "children": [
+        "ammonite",
+        "carnelian",
+        "rhyolite"
+      ]
+    },
+    {
+      "id": "u-cattail-unknown",
+      "partners": [
+        "cattail",
+        "unknown-cherry-sumac-father"
+      ],
+      "children": [
+        "ametrine",
+        "sumac"
+      ]
+    },
+    {
+      "id": "u-cinnamon-rhyolite",
+      "partners": [
+        "cinnamon",
+        "rhyolite"
+      ],
+      "children": [
+        "apple"
+      ]
+    },
+    {
+      "id": "u-hypericum-first-partner",
+      "partners": [
+        "hypericum",
+        "hypericum-first-partner"
+      ],
+      "children": [
+        "indicolite",
+        "olive"
+      ]
+    },
+    {
+      "id": "u-indicolite-newmoon",
+      "partners": [
+        "indicolite",
+        "newmoon"
+      ],
+      "children": []
+    },
+    {
+      "id": "u-marigold-unknown",
+      "partners": [
+        "marigold",
+        "unknown-marigold-partner"
+      ],
+      "children": [
+        "foxglove",
+        "larkspur"
+      ]
+    },
+    {
+      "id": "u-milkweed-unknown",
+      "partners": [
+        "milkweed",
+        "unknown-cherry-sumac-father"
+      ],
+      "children": [
+        "cherry",
+        "cinnamon"
+      ]
+    },
+    {
+      "id": "u-onion-first-partner",
+      "partners": [
+        "onion",
+        "onion-first-partner"
+      ],
+      "children": []
+    },
+    {
+      "id": "u-rambutan-ripple",
+      "partners": [
+        "ripple",
+        "rambutan"
+      ],
+      "children": [
+        "ripple-rambutan-first-child"
+      ]
+    },
+    {
+      "id": "u-septoria-stoat",
+      "partners": [
+        "stoat",
+        "septoria"
+      ],
+      "children": []
+    },
+    {
+      "id": "u-snowbell-talc",
+      "partners": [
+        "snowbell",
+        "talc"
+      ],
+      "children": [
+        "lavender"
+      ]
+    },
+    {
+      "id": "u-tigerlily-stoat-parents",
+      "partners": [
+        "tigerlily-stoat-mother",
+        "unknown-tigerlily-stoat-father"
+      ],
+      "children": [
+        "tigerlily",
+        "stoat"
+      ]
+    },
+    {
+      "id": "u-tigerlily-wisteria",
+      "partners": [
+        "tigerlily",
+        "wisteria"
+      ],
+      "children": []
+    },
+    {
+      "id": "u-wisteria-unknown",
+      "partners": [
+        "wisteria",
+        "unknown-blackberry-mother"
+      ],
+      "children": [
+        "blackberry"
+      ]
+    }
+  ]
+}
