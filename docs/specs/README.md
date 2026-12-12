@@ -4,6 +4,7 @@
 |---|---|
 | [technical-spec.md](technical-spec.md) | **Current**, v0.4.0. Full requirements with ids (DOM, UI, REL, COL, VIEW, DATA, SITE, FOCUS, EDIT, GEO, LAY, NFR) and tests (T01–T42). |
 | [v1-decisions.md](v1-decisions.md) | **Current.** Polina's confirmed decisions V1-01 to V1-11. Wins over the spec where they differ. |
+| [decisions/](decisions/) | Notes behind larger technical choices, e.g. the [renderer trial](decisions/renderer-trial.md) (#4). |
 | [archive/](archive/) | Older v0.2 drafts, kept for history only. |
 
 ## Changelog
