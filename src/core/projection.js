@@ -1,4 +1,4 @@
-// Character-focused family view (spec v0.3 §3.7, docs/v1-decisions.md V1-03)
+// Character-focused family view (spec §3.7, docs/specs/v1-decisions.md V1-03)
 // and descendant collapse (V1-07). Both are presentation only: they read the
 // master document and never change it.
 
