@@ -9,7 +9,7 @@ Each candidate drew the same §9.1 fixtures, built from the data core (`trial/sr
 | Candidate | Layout | Drawing |
 |---|---|---|
 | **family-chart** 0.9.0 (ISC) | its own (focal person, ancestors up, descendants down) | its own D3 cards and links |
-| **ELK.js** 0.12.2 (EPL-2.0) **+ plain SVG** | ELK layered, with a small family step of ours: people joined by partnerships become one ELK node ("family block") so couples stay side by side (LAY-03) | our SVG; one connector per union from shared geometry (`trial/src/geometry.js`, §4.3) |
+| **ELK.js** 0.12.2 (EPL-2.0) **+ plain SVG** | ELK layered, with family steps of ours (see "Layout steps on top of ELK") | our SVG cards with an icon; one connector per union from shared geometry (`trial/src/geometry.js`, §4.3) |
 | **React Flow** 13.1.0 (MIT) | none built in, so it uses the same ELK step | React Flow nodes; one custom edge per union drawing the same geometry |
 
 Screened out before the trial: BALKAN FamilyTreeJS and GoJS (need a paid license; Polina, 2026-12-12, V1-11).
@@ -29,7 +29,8 @@ Images: family-chart on the left, ELK + SVG in the middle, React Flow on the rig
 | Ring of partners (F11, GEO-10) | 5 people missing | All shown; the one union that cannot sit side by side routes below the cards; buses on separate lanes. Busy but readable | Same |
 | Collapse / depth redraw (COL-*, FOCUS-07) | Has its own ancestry/progeny toggles, not our strict rule; we fed it the pre-collapsed data | Click a card: full relayout, lines stay attached (checked: 23 → 21 → 23 cards) | Same check passed |
 | Works from our JSON | Needs conversion to its per-person format **and a gender (M/F) on every person**, which our data does not have (DATA-03: no sex field) | Reads our document directly | Reads our document directly |
-| Static bundle (gzip) | **56 KB** + 13 KB CSS | **450 KB** (1.48 MB raw; ELK is almost all of it) | **609 KB** (1.96 MB raw) + 15 KB CSS |
+| Character icons on cards | Yes (built in) | Yes: the person's `image`, or a coloured initial when there is none | Yes, same |
+| Static bundle (gzip) | **56 KB** + 13 KB CSS | **451 KB** (1.48 MB raw; ELK is almost all of it) | **609 KB** (1.96 MB raw) + 15 KB CSS. React is compiled into this one file; nothing is installed on the site |
 | Viewer has no editing controls | Yes (we did not enable its editor) | Yes, nothing to edit | Yes, with dragging/connecting switched off |
 | Building the editor on it | Has a built-in editor, but it uses its own model (gender, focal tree), so it would fight our data core | All editor UI is ours | Gives pan/zoom, selection and (later) dragging and connect handles; editor UI is still ours |
 | Adding dragging later (not v1, V1-01) | Not supported for free placement | Our own pointer handling (moderate work) | Built in: the main thing React Flow adds |
@@ -57,12 +58,22 @@ Images: family-chart on the left, ELK + SVG in the middle, React Flow on the rig
 
 More: [F03](renderer-trial/F03.png), [F04](renderer-trial/F04.png), [F07](renderer-trial/F07.png), [F14 whole file](renderer-trial/F14.png).
 
-For comparison, plain ELK with no family step (people and union dots as separate nodes) splits couples: Childa and her partner end up on either side of Childb ([picture](renderer-trial/F05-plain-elk.png)). The family-block step fixed that in about 80 lines, which answers the issue's question about the cost of family-aware constraints on ELK.
+For comparison, plain ELK with no family step (people and union dots as separate nodes) splits couples: Childa and her partner end up on either side of Childb ([picture](renderer-trial/F05-plain-elk.png)). The family steps below fixed that in about 200 lines, which answers the issue's question about the cost of family-aware constraints on ELK.
 
-### Problems seen in the ELK pictures (work for #5 and #6)
+### Layout steps on top of ELK
 
-- F08: the line from Granny and Grandpa to Rowan crosses the Oak and Elm drop. Choosing the left-to-right order inside a family block (Willow–Rowan instead of Rowan–Willow) would remove it.
-- F11: a partner ring is busy. It is a rare shape; the fallback (route below, separate bus lanes) keeps it readable.
+Plain ELK knows nothing about families, so the trial adds these steps (`trial/src/layout-elk.js`). They carry over to React Flow, which uses the same layout. Each one came from Polina's review of the first screenshots on 2026-12-12:
+
+1. **Family blocks:** people joined by partnerships become one ELK node, so couples stay side by side (LAY-03).
+2. **Block order:** after a first pass, a block is flipped when that puts its members nearer their own parents, then ELK runs again. F08 now reads Willow–Rowan, so the lines from both families no longer cross.
+3. **Centred parents:** row by row from the bottom, parents slide to sit over the middle of their children (LAY-04). Every sibling group now gets the same shape: a trunk from the dot down to the middle of a sibling bus, then one drop per child. Before this fix, the trunk sometimes ran straight into one sibling and sometimes joined the bus a few pixels off.
+4. **Straight only children:** row by row from the top, an only child slides under their parents' dot (GEO-03), as far as the neighbours in that row allow.
+5. **Separate bus lanes:** two sibling buses over the same row never share a line (GEO-04).
+
+### Still open (work for #5 and #6)
+
+- F11: a partner ring is still busy, and the trunks for Gus and Lou run close together. It's a rare shape, so a rule for it can wait for #5/#6.
+- In F08 the two parents of a couple both have only one child (Willow and Rowan), so one or both drops keep a small bend. Shifting the grandparents' rows as well would fix it.
 - A child whose parent is in the child's own family block is drawn but does not constrain the layout. Rare; needs a rule in #5.
 
 ## Recommendation
@@ -70,9 +81,9 @@ For comparison, plain ELK with no family step (people and union dots as separate
 **ELK.js + plain SVG.**
 
 - family-chart is out: it only draws one focal person's direct tree, so it fails V1-03 (cousins, aunts, uncles), duplicates shared ancestors, cannot show separate families in the editor, and needs a gender field we do not have.
-- ELK + SVG and React Flow draw identical pictures, because the layout and line geometry are ours in both. React Flow adds 160 KB gzip and React to every viewer page, and its main gain (dragging and connect handles) is out of scope for v1 (V1-01).
+- ELK + SVG and React Flow draw identical pictures, because the layout and line geometry are ours in both. React Flow makes the viewer file 160 KB gzip bigger (React is compiled in; nothing gets installed on the site), and its main gain (dragging and connect handles) is out of scope for v1 (V1-01).
 - Low lock-in: layout (`layout-elk.js`) and geometry (`geometry.js`) do not depend on the drawing layer. If dragging arrives later, the editor alone could switch to React Flow and keep both.
-- The cost is ELK's size: 450 KB gzip once per visitor, then cached. If that matters, ELK can run in a web worker so the page stays responsive, or be replaced later by our own layout behind the same interface.
+- The cost is ELK's size: 451 KB gzip once per visitor, then cached. If that matters, ELK can run in a web worker so the page stays responsive, or be replaced later by our own layout behind the same interface.
 
 ## Decision
 

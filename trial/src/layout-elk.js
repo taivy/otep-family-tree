@@ -9,18 +9,20 @@
 // ?elk=raw switches the block step off to show what plain ELK does.
 import ELK from 'elkjs/lib/elk.bundled.js';
 
-export const CARD_W = 120;
-export const CARD_H = 48;
+export const CARD_W = 150;
+export const CARD_H = 52;
 const GAP = 34; // horizontal gap between partners inside a block (room for the dot)
 
 const elk = new ELK();
-const RAW = typeof location !== 'undefined' && new URLSearchParams(location.search).get('elk') === 'raw';
+const QS = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
+const RAW = QS.get('elk') === 'raw';
 
 const OPTIONS = {
   'elk.algorithm': 'layered',
   'elk.direction': 'DOWN',
   'elk.layered.layering.strategy': 'NETWORK_SIMPLEX',
-  'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
+  'elk.layered.nodePlacement.strategy': QS.get('np') || 'LINEAR_SEGMENTS',
+  ...(QS.get('bk') ? { 'elk.layered.nodePlacement.bk.fixedAlignment': QS.get('bk') } : {}),
   'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
   'elk.spacing.nodeNode': '28',
   'elk.layered.spacing.nodeNodeBetweenLayers': '56',
@@ -71,7 +73,119 @@ function familyBlocks(doc) {
 }
 
 async function layoutBlocks(doc) {
-  const blocks = familyBlocks(doc);
+  // Pass 1 with each family block in its natural order; then flip any block
+  // whose members sit closer to their own parents the other way round (so
+  // Willow-Rowan instead of Rowan-Willow when Rowan's parents are on the
+  // right), and lay out again. Finally straighten only children.
+  let blocks = familyBlocks(doc);
+  let first = await elkPass(doc, blocks);
+  if (QS.get('flip') !== 'off') {
+    const flipped = blocks.map((members) => (members.length > 1 && prefersFlip(doc, members, first.cards) ? [...members].reverse() : members));
+    if (flipped.some((m, i) => m !== blocks[i])) {
+      blocks = flipped;
+      first = await elkPass(doc, blocks);
+    }
+  }
+  if (QS.get('straighten') !== 'off') {
+    centerParents(doc, blocks, first.cards);
+    straightenOnlyChildren(doc, blocks, first.cards);
+  }
+  return bounds(first.cards);
+}
+
+/** Does reversing this block bring its members nearer to their parents' unions? */
+function prefersFlip(doc, members, cards) {
+  const parentX = new Map();
+  for (const u of doc.unions) {
+    const a = cards.get(u.partners[0]);
+    const b = cards.get(u.partners[1]);
+    const ux = (a.x + a.w / 2 + b.x + b.w / 2) / 2;
+    for (const c of u.children) parentX.set(c, ux);
+  }
+  const left = Math.min(...members.map((id) => cards.get(id).x));
+  const step = CARD_W + GAP;
+  let keep = 0;
+  let flip = 0;
+  members.forEach((id, i) => {
+    if (!parentX.has(id)) return;
+    const px = parentX.get(id);
+    keep += Math.abs(left + i * step + CARD_W / 2 - px);
+    flip += Math.abs(left + (members.length - 1 - i) * step + CARD_W / 2 - px);
+  });
+  return flip + 1 < keep;
+}
+
+/**
+ * Row by row from the top, slide each block so an only child sits straight
+ * under its parents' union (GEO-03), as far as the neighbours in the row allow.
+ */
+function straightenOnlyChildren(doc, blocks, cards) {
+  const only = new Map();
+  for (const u of doc.unions) if (u.children.length === 1) only.set(u.children[0], u);
+  const unionX = (u) => {
+    const a = cards.get(u.partners[0]);
+    const b = cards.get(u.partners[1]);
+    return (a.x + a.w / 2 + b.x + b.w / 2) / 2;
+  };
+  shiftRows(blocks, cards, 'down', (members) => {
+    const d = members.filter((id) => only.has(id)).map((id) => unionX(only.get(id)) - (cards.get(id).x + CARD_W / 2));
+    return d.length ? d.reduce((s, v) => s + v, 0) / d.length : 0;
+  });
+}
+
+/**
+ * Row by row from the bottom, slide each block so the union of a sibling group
+ * sits over the middle of that group (LAY-04: centred group, balanced bus).
+ */
+function centerParents(doc, blocks, cards) {
+  const unionsOf = new Map();
+  for (const u of doc.unions) {
+    if (u.children.length < 2) continue;
+    unionsOf.set(u.partners[0], [...(unionsOf.get(u.partners[0]) ?? []), u]);
+  }
+  const cxOf = (id) => cards.get(id).x + CARD_W / 2;
+  shiftRows(blocks, cards, 'up', (members) => {
+    const d = members.flatMap((id) => unionsOf.get(id) ?? []).map((u) => {
+      const xs = u.children.map(cxOf);
+      return (Math.min(...xs) + Math.max(...xs)) / 2 - (cxOf(u.partners[0]) + cxOf(u.partners[1])) / 2;
+    });
+    return d.length ? d.reduce((s, v) => s + v, 0) / d.length : 0;
+  });
+}
+
+/** Move whole blocks row by row by want(members), keeping a minimum gap in each row. */
+function shiftRows(blocks, cards, direction, want) {
+  const rows = new Map();
+  for (const members of blocks) {
+    const y = cards.get(members[0]).y;
+    rows.set(y, [...(rows.get(y) ?? []), members]);
+  }
+  const MIN = 28;
+  const ys = [...rows.keys()].sort((a, b) => (direction === 'down' ? a - b : b - a));
+  for (const y of ys) {
+    const row = rows.get(y).sort((a, b) => cards.get(a[0]).x - cards.get(b[0]).x);
+    const dx = row.map((members) => want(members));
+    // Resolve left to right so shifted blocks never overlap.
+    const xs = row.map((m, i) => cards.get(m[0]).x + dx[i]);
+    const width = (m) => m.length * CARD_W + (m.length - 1) * GAP;
+    for (let i = 1; i < row.length; i++) xs[i] = Math.max(xs[i], xs[i - 1] + width(row[i - 1]) + MIN);
+    row.forEach((members, i) => members.forEach((id, k) => (cards.get(id).x = xs[i] + k * (CARD_W + GAP))));
+  }
+}
+
+function bounds(cards) {
+  const all = [...cards.values()];
+  const minX = Math.min(...all.map((c) => c.x));
+  const minY = Math.min(...all.map((c) => c.y));
+  for (const c of all) (c.x -= minX), (c.y -= minY);
+  return {
+    cards,
+    width: Math.max(...all.map((c) => c.x + c.w)),
+    height: Math.max(...all.map((c) => c.y + c.h)),
+  };
+}
+
+async function elkPass(doc, blocks) {
   const blockOf = new Map();
   const slot = new Map();
   blocks.forEach((members, bi) => members.forEach((id, i) => (blockOf.set(id, bi), slot.set(id, i))));
@@ -115,7 +229,7 @@ async function layoutBlocks(doc) {
   out.children.forEach((n, bi) => {
     blocks[bi].forEach((id, i) => cards.set(id, { x: n.x + i * (CARD_W + GAP), y: n.y, w: CARD_W, h: CARD_H }));
   });
-  return { cards, width: out.width, height: out.height };
+  return { cards };
 }
 
 const dedupe = (ps) => [...new Map(ps.map((p) => [p.id, p])).values()];

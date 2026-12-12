@@ -1,7 +1,7 @@
 // Candidate 2: ELK.js layout + our own plain SVG drawing. No framework.
 import { layoutElk } from './layout-elk.js';
 import { unionGeometry, toPath } from './geometry.js';
-import { currentCase, docWith, header, done } from './common.js';
+import { currentCase, docWith, header, done, avatar } from './common.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs = {}, parent) => {
@@ -34,7 +34,16 @@ async function draw() {
     const b = cards.get(p.id);
     const g = el('g', { class: `card${p.id === c.focal ? ' focal' : ''}${p.unknown ? ' unknown' : ''}`, transform: `translate(${b.x},${b.y})` }, svg);
     el('rect', { width: b.w, height: b.h, rx: 8 }, g);
-    el('text', { x: b.w / 2, y: b.h / 2 + 5, 'text-anchor': 'middle' }, g).textContent = p.unknown ? 'Unknown' : p.name;
+    const r = 17;
+    const av = avatar(p);
+    if (av.src) {
+      el('clipPath', { id: `clip-${p.id}` }, g).appendChild(el('circle', { cx: 8 + r, cy: b.h / 2, r }));
+      el('image', { href: av.src, x: 8, y: b.h / 2 - r, width: 2 * r, height: 2 * r, 'clip-path': `url(#clip-${p.id})` }, g);
+    } else {
+      el('circle', { cx: 8 + r, cy: b.h / 2, r, fill: av.color, class: 'avatar' }, g);
+      el('text', { x: 8 + r, y: b.h / 2 + 5, 'text-anchor': 'middle', class: 'initial' }, g).textContent = av.initial;
+    }
+    el('text', { x: 8 + 2 * r + 10, y: b.h / 2 + 5, class: 'name' }, g).textContent = p.unknown ? 'Unknown' : p.name;
     if (c.view && (hasKids.has(p.id) || collapsed.has(p.id))) {
       const t = el('text', { x: b.w - 10, y: 14, class: 'toggle', 'text-anchor': 'middle' }, g);
       t.textContent = collapsed.has(p.id) ? '+' : '−';

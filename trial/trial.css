@@ -10,8 +10,11 @@ header small { color: #6b6158; }
 .card.focal rect, .rf-card.focal { stroke: #b0472c; stroke-width: 3; fill: #fff3ec; }
 .rf-card.focal { border: 3px solid #b0472c; background: #fff3ec; }
 .card.unknown rect { stroke-dasharray: 5 4; fill: #f3eee6; }
+.card .initial { fill: #fff; font-weight: 600; font-size: 15px; }
+.card .avatar { stroke: #fff; stroke-width: 1.5; }
+.rf-avatar { width: 34px; height: 34px; border-radius: 50%; flex: none; margin: 0 10px 0 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; font-size: 15px; object-fit: cover; }
 .card .toggle { font-size: 16px; fill: #b0472c; font-weight: bold; }
-.rf-card { box-sizing: border-box; background: #fff; border: 1.5px solid #b8a68f; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; position: relative; }
+.rf-card { box-sizing: border-box; background: #fff; border: 1.5px solid #b8a68f; border-radius: 8px; display: flex; align-items: center; font-size: 14px; position: relative; }
 .rf-card.unknown { border-style: dashed; background: #f3eee6; }
 .rf-card .toggle { position: absolute; right: 6px; top: 0; color: #b0472c; font-weight: bold; }
 .react-flow__edge-path, .react-flow__edge .link { stroke: #6b5a4a; stroke-width: 2; }

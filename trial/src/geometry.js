@@ -41,6 +41,7 @@ export function unionGeometry(doc, cards) {
       jx = (ax + bx) / 2;
       lines.push([[ax, a.y + a.h], [ax, jy], [bx, jy], [bx, b.y + b.h]]);
     }
+    const below = !(sameRow && !between);
 
     const kids = u.children.map((c) => cards.get(c)).filter(Boolean);
     const xs = kids.map((k) => k.x + k.w / 2);
@@ -48,8 +49,16 @@ export function unionGeometry(doc, cards) {
       union: u.id,
       junction: { x: jx, y: jy },
       lines,
+      below,
       bus: kids.length ? { kids, top: Math.min(...kids.map((k) => k.y)), lo: Math.min(jx, ...xs), hi: Math.max(jx, ...xs) } : null,
     });
+  }
+
+  // A junction routed below its cards must not share an x with another
+  // union's junction, or the two trunks would merge into one line (GEO-06).
+  for (const r of result) {
+    if (!r.below) continue;
+    while (result.some((o) => o !== r && Math.abs(o.junction.x - r.junction.x) < 12)) r.junction.x += 24;
   }
 
   // Distinct unions get distinct buses (GEO-04): buses above the same row whose
@@ -75,6 +84,7 @@ export function unionGeometry(doc, cards) {
     if (hi - lo > 0.5) r.lines.push([[lo, busY], [hi, busY]]);
     for (const k of kids) r.lines.push([[k.x + k.w / 2, busY], [k.x + k.w / 2, k.y]]);
     delete r.bus;
+    delete r.below;
   }
   return result;
 }

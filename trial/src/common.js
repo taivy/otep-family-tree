@@ -24,3 +24,12 @@ export function header(candidate, c) {
 export function done(extra = {}) {
   window.__trial = { ready: true, ...extra };
 }
+
+/** Placeholder portrait: the person's own icon if the data has one, else a coloured initial. */
+export function avatar(p) {
+  if (p.image) return { src: p.image };
+  if (p.unknown) return { initial: '?', color: '#b9ad9c' };
+  let h = 0;
+  for (const ch of p.id) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  return { initial: p.name[0].toUpperCase(), color: `hsl(${h} 35% 55%)` };
+}

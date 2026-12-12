@@ -6,7 +6,7 @@ import { ReactFlow, Handle, Position, Background, Controls } from '@xyflow/react
 import '@xyflow/react/dist/style.css';
 import { layoutElk } from './layout-elk.js';
 import { unionGeometry, toPath } from './geometry.js';
-import { currentCase, docWith, header, done } from './common.js';
+import { currentCase, docWith, header, done, avatar } from './common.js';
 
 const c = currentCase();
 header('React Flow (+ ELK layout)', c);
@@ -16,7 +16,12 @@ function PersonNode({ data }) {
     <div className={`rf-card${data.focal ? ' focal' : ''}${data.unknown ? ' unknown' : ''}`} style={{ width: data.w, height: data.h }}>
       <Handle type="source" position={Position.Right} style={{ opacity: 0 }} isConnectable={false} />
       <Handle type="target" position={Position.Left} style={{ opacity: 0 }} isConnectable={false} />
-      {data.label}
+      {data.avatar.src ? (
+        <img className="rf-avatar" src={data.avatar.src} alt="" />
+      ) : (
+        <span className="rf-avatar" style={{ background: data.avatar.color }}>{data.avatar.initial}</span>
+      )}
+      <span className="rf-name">{data.label}</span>
       {data.toggle && <span className="toggle">{data.toggle}</span>}
     </div>
   );
@@ -52,7 +57,7 @@ function App() {
           id: p.id,
           type: 'person',
           position: { x: b.x, y: b.y },
-          data: { label: p.unknown ? 'Unknown' : p.name, w: b.w, h: b.h, focal: p.id === c.focal, unknown: p.unknown, toggle: canToggle ? (collapsed.has(p.id) ? '+' : '−') : null },
+          data: { label: p.unknown ? 'Unknown' : p.name, avatar: avatar(p), w: b.w, h: b.h, focal: p.id === c.focal, unknown: p.unknown, toggle: canToggle ? (collapsed.has(p.id) ? '+' : '−') : null },
         };
       });
       const edges = unionGeometry(doc, cards).map((g) => {
