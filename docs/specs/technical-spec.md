@@ -1,7 +1,7 @@
 # Family Tree Builder — Technical Specification
 
-**Version:** 0.3.0 · Draft for review  
-**Date:** 2026-12-10  
+**Version:** 0.4.0 · v1 baseline (decisions folded in)  
+**Date:** 2026-12-12  
 **Approach:** Specification-Driven Development (SDD)  
 **Target:** Reusable OTEP fan-site family tree viewer and dedicated genealogy editor, compatible with static Neocities hosting
 
@@ -19,6 +19,8 @@ Status labels:
 Priorities: **P0** = core correctness / first usable release; **P1** = remaining requested MVP capabilities or quality improvements; **Later** = not committed to MVP. Priority assignments, architecture, test thresholds and delivery phases are proposed, not historical commitments. Acceptance criteria translate requirements into observable behavior; they are proposed unless the source explicitly establishes them.
 
 Source coverage is limited to the current conversation and retrieved excerpts/summaries of related project chats. Full transcripts and the latest complete source repository were not available. The earlier story DAG editor is a related technical experiment, not the same product; its story-specific fields and functionality are not imported as requirements. See §12 for traceability. Version 0.2.0 incorporates the newly confirmed OTEP/Neocities integration, URL-driven character selection and editor requirement. Existing requirement IDs are retained; new site-specific requirements use SITE, FOCUS and EDIT prefixes. The exact site routing/template implementation has not been inspected. Version 0.3.0 incorporates the four product decisions in S7: bounded generation depth first (branch expansion later, with ordering reversible if the technical spike demonstrates a simpler approach), a maintainer-oriented editor preferably hosted for free, separate character-specific viewer pages, and manual JSON publication. Hosting provider, access control, precise family-depth semantics and URL syntax remain proposed or open. Existing IDs are retained.
+
+> **v0.4.0 (2026-12-12):** This file now lives in the repository and is the source of truth. Polina's confirmed v1 decisions ([v1-decisions.md](v1-decisions.md), IDs V1-01 to V1-11) are folded in: each affected requirement and every row of the decision register (§11) is annotated with the decision that resolves or defers it. Where an annotation and the original text disagree, the annotation and v1-decisions.md win. The delivery plan in [docs/PLAN.md](../PLAN.md) replaces the proposed phases in §10.
 
 ---
 
@@ -65,15 +67,15 @@ Accounts, authentication, multi-user collaboration, a hosted database, GEDCOM su
 
 | ID | Status | Rule |
 |---|---|---|
-| DOM-01 | C | Every recorded child relationship has exactly two parents via a union. A standalone person may have no recorded parents. |
+| DOM-01 | C | Every recorded child relationship has exactly two parents via a union. A standalone person may have no recorded parents. **V1-02:** confirmed, an Unknown second parent is always created. |
 | DOM-02 | C | Allow multiple roots, unlinked people and disconnected family components. |
 | DOM-03 | C | A person can have multiple partner unions; each union has its own children. |
-| DOM-04 | C | An unknown parent can be created automatically when a relationship requires a second parent. |
+| DOM-04 | C | An unknown parent can be created automatically when a relationship requires a second parent. **V1-02:** confirmed, mandatory. |
 | DOM-05 | P | A person has at most one incoming biological parent union. Other relationship types are outside the initial model. |
 | DOM-06 | P | Partners must be distinct existing people; disallow duplicate unordered partner pairs and duplicate child links. |
 | DOM-07 | P | The ancestry graph must be acyclic. Reject self-parenting and ancestry cycles, including those involving multiple unions. Partner links themselves are not ancestry edges. |
 | DOM-08 | P | IDs are unique, stable and independent of labels, array indexes and the size of the graph. Generate IDs robustly after import/reset. |
-| DOM-09 | C/P | Deleting a union removes that relationship and its child links, not the people. Other unions remain unchanged. The precise semantics of deleting a person or an individual partner link are open (DEC-04). |
+| DOM-09 | C/P | Deleting a union removes that relationship and its child links, not the people. Other unions remain unchanged. The precise semantics of deleting a person or an individual partner link are open (DEC-04). **V1-06:** deleting a person deletes the person and their union(s); children survive without that parentage. |
 | DOM-10 | P | Rendering edges, sibling buses, handles, selection, collapse visibility and layout ranks must not create, destroy or duplicate domain relationships. |
 
 The family structure is a directed acyclic graph (DAG) when viewed through ancestry relationships. It is not necessarily a tree: a person may be reachable through multiple ancestry paths. Do not implement traversal assuming one unique path to each node. Do not enforce acyclicity on the undirected partnership graph.
@@ -140,7 +142,7 @@ Suggested derived indexes: `personById`, `unionById`, `unionsByPerson`, `parentU
 |---|---|---|
 | UI-01 | C / P0 | Display a top-to-bottom family graph with multiple roots and branches. A valid default graph is visible on startup. A small fixed demo is useful for development, but the app must work with arbitrary valid datasets and an empty graph. |
 | UI-02 | C / P0 | Add a person independently of existing relationships. Place the new person in the intended canvas area, not always at the first generation or a fixed overlapping position. |
-| UI-03 | C / P0 | Drag people freely in edit mode. Their connected lines follow continuously, including during dragging and after release. |
+| UI-03 | C / P0 | Drag people freely in edit mode. Their connected lines follow continuously, including during dragging and after release. **Deferred to Later by V1-01** (no dragging in v1). |
 | UI-04 | C / P1 | Edit a person's name and add an image. The portrait occupies a substantial part of the node; names remain legible. No Sex input or redundant question-mark sex indicator. |
 | UI-05 | P / P0 | Pan, zoom and fit the graph; translate screen coordinates to graph coordinates correctly at any zoom/pan. Controls must not prevent normal canvas interaction. |
 | UI-06 | C/P / P0 | Support selection and an inspector or equivalent editing UI. Multi-select two people for Make union if that workflow is retained; selected state must be reliable. |
@@ -150,17 +152,17 @@ Suggested derived indexes: `personById`, `unionById`, `unionsByPerson`, `parentU
 
 | ID | Status / priority | Requirement and acceptance criteria |
 |---|---|---|
-| REL-01 | C / P0 | Create a union by dragging a connection between two people. Show the connection during the gesture. One action creates exactly one union with two partners and visible connected lines. |
+| REL-01 | C / P0 | Create a union by dragging a connection between two people. Show the connection during the gesture. One action creates exactly one union with two partners and visible connected lines. **V1-01:** v1 creates unions through editor controls; drag gesture deferred to Later. |
 | REL-02 | C / P0 | The union has a visible red-dot or equivalent relationship control in edit mode, even if it has no children. |
-| REL-03 | C / P0 | Create a child by dragging from the union's child handle onto empty canvas. The new person is attached to that union and placed at the drop location. |
-| REL-04 | C / P0 | Attach an existing person by dragging from the union to the person's child-attachment handle. Do not create a duplicate person. |
-| REL-05 | C / P0 | When creating a partnership by dragging to empty canvas, support automatically creating an Unknown partner and the union. The placeholder is editable like other people. |
-| REL-06 | C / P0 | Union nodes are draggable in edit mode (explicitly accepted earlier). Moving one must keep all its lines connected. Automatic centering is a relayout/default-position behavior, not a reason to silently disable dragging. See DEC-01. |
+| REL-03 | C / P0 | Create a child by dragging from the union's child handle onto empty canvas. The new person is attached to that union and placed at the drop location. **V1-01:** v1 adds children through editor controls; drag gesture deferred to Later. |
+| REL-04 | C / P0 | Attach an existing person by dragging from the union to the person's child-attachment handle. Do not create a duplicate person. **V1-01:** v1 attaches children through editor controls; drag gesture deferred to Later. |
+| REL-05 | C / P0 | When creating a partnership by dragging to empty canvas, support automatically creating an Unknown partner and the union. The placeholder is editable like other people. **V1-01/V1-02:** v1 offers an "Add Unknown partner" control instead of a drop on empty canvas. |
+| REL-06 | C / P0 | Union nodes are draggable in edit mode (explicitly accepted earlier). Moving one must keep all its lines connected. Automatic centering is a relayout/default-position behavior, not a reason to silently disable dragging. See DEC-01. **Deferred to Later by V1-01.** |
 | REL-07 | C / P0 | Delete a union/relationship without deleting its people. Remove all corresponding visual lines and child links; keep other relationships intact. |
 | REL-08 | C/P / P1 | Provide a way to detach a child from its parents without deleting the person. Prior prototype included an inspector action. Exact interaction can be chosen in UI design. |
 | REL-09 | P / P0 | Validate all relationship operations atomically. Invalid, duplicate or cyclic connections do not partially change the graph. Dropping on a node/handle must not also trigger the empty-canvas action. |
 | REL-10 | C/P / P1 | A Make union action for two selected people and an Add child action were requested in the separate React implementation. Drag-to-connect is the primary later workflow; retaining both is proposed pending DEC-03. |
-| REL-11 | O / P0 | The earlier two bottom mate handles were explicitly criticized as weird and unintuitive. The replacement interaction must be settled before UI implementation (DEC-02). Do not treat the old handle arrangement as a confirmed design. |
+| REL-11 | O / P0 | The earlier two bottom mate handles were explicitly criticized as weird and unintuitive. The replacement interaction must be settled before UI implementation (DEC-02). Do not treat the old handle arrangement as a confirmed design. **V1-01:** no drag handles in v1; resolved for v1, revisit with dragging. |
 
 **Suggested interaction design (P):** one bidirectional partnership handle per person, one incoming parent handle at the top, and one child-creation handle on the union. In a side-to-side pedigree design the partnership handle could instead appear on hover or use a dedicated connect mode. The key is that either person can initiate a partnership and the target is obvious. The exact placement, appearance and gestures require review. A visible connector during dragging, valid-target highlighting and cancellation on Escape are proposed usability criteria.
 
@@ -174,7 +176,7 @@ Suggested derived indexes: `personById`, `unionById`, `unionsByPerson`, `parentU
 | COL-04 | C / P1 | Expand all restores all collapsed branches. |
 | COL-05 | P / P0 | Traverse descendants recursively to arbitrary depth, with visited sets. Collapsing is a visibility operation, not deletion; graph topology and stored positions are unchanged. |
 | COL-06 | P / P0 | Hide child connectors for hidden children; do not show a sibling bus with no visible children. Hide unions with hidden endpoints to avoid orphan lines (unless a different explicit shared-branch policy is chosen). |
-| COL-07 | O / P0 | Define behavior for shared descendants, nested collapsed branches and partners of hidden descendants (DEC-05). |
+| COL-07 | O / P0 | Define behavior for shared descendants, nested collapsed branches and partners of hidden descendants (DEC-05). **V1-07:** strict collapse; the focal card always stays visible. |
 
 Example: if A has unions with B and C, and those unions have children D and E, collapsing A hides D, E and their descendants. A, B, C and A's two unions remain visible, unless another collapse independently hides an endpoint. Expanding A restores its branch, subject to other collapse flags. This example follows the confirmed all-relationships rule; handling of shared paths is proposed in DEC-05.
 
@@ -184,7 +186,7 @@ Example: if A has unions with B and C, and those unions have children D and E, c
 |---|---|---|
 | VIEW-01 | C / P1 | Toggle between editable and non-editable modes. In view mode the red union dots and connection handles are hidden. |
 | VIEW-02 | C / P1 | Relationship lines remain visible and connected in view mode, including at the invisible union junction. No gaps where a hidden dot used to be. |
-| VIEW-03 | P / P1 | View mode disables mutations: drag, connect, add/delete, edit, import/reset and relayout. Pan, zoom and fit remain available. Collapse/expand in view mode is an open presentation-only decision (DEC-06). |
+| VIEW-03 | P / P1 | View mode disables mutations: drag, connect, add/delete, edit, import/reset and relayout. Pan, zoom and fit remain available. Collapse/expand in view mode is an open presentation-only decision (DEC-06). **V1-08:** collapse/expand is available in the public viewer. |
 | VIEW-04 | P / P1 | Switching modes repeatedly does not alter topology or positions. Do not unmount geometry-critical anchors unless the renderer explicitly supports that safely. |
 
 ### 3.5 JSON and default data
@@ -204,10 +206,10 @@ Example: if A has unions with B and C, and those unions have children D and E, c
 |---|---|---|
 | SITE-01 | C / P0 | Run on the existing plain Neocities site. The deployed viewer must work using static assets; no required server-side rendering, API server or database. |
 | SITE-02 | C / P0 | One reusable viewer component works for every dedicated character family-tree page. Adding a character requires data and a valid page/route, not custom viewer JavaScript, per-character rendering logic or hand-authored graph markup. |
-| SITE-03 | C / P0 | Derive the focal character automatically from the dedicated family-tree URL. Opening or refreshing the URL for char1 renders char1's family; the URL for char2 renders char2's family. Exact URL syntax is open (DEC-14). |
-| SITE-04 | P / P0 | Resolve the focal ID from the agreed URL contract (path segment or explicit query parameter), using a shared route-to-ID mapping or existing character registry as needed. Handle actual site URL conventions and aliases where applicable; reject missing, unknown or ambiguous IDs. Ignore unrelated query/hash values. |
+| SITE-03 | C / P0 | Derive the focal character automatically from the dedicated family-tree URL. Opening or refreshing the URL for char1 renders char1's family; the URL for char2 renders char2's family. Exact URL syntax is open (DEC-14). **V1-05:** `/<world>/bloodlines.html?c=<id>`. |
+| SITE-04 | P / P0 | Resolve the focal ID from the agreed URL contract (path segment or explicit query parameter), using a shared route-to-ID mapping or existing character registry as needed. Handle actual site URL conventions and aliases where applicable; reject missing, unknown or ambiguous IDs. Ignore unrelated query/hash values. **V1-05:** query parameter `c`. |
 | SITE-05 | P / P0 | A dedicated family-tree page or generated shared template mounts the viewer in its designated container. Use a configurable base path or site-root-relative asset paths so all routes load the same script, stylesheet and JSON. Existing character profiles may link to the tree using a shared URL builder; do not inject the full viewer into profiles for MVP. |
-| SITE-06 | P / P0 | Direct navigation requires a real static page served by Neocities, or a real shared viewer page with an ID in its URL. Do not assume arbitrary SPA paths are rewritten to `index.html`. If new character routes must be generated, generate static HTML from one template; no manual per-character code. |
+| SITE-06 | P / P0 | Direct navigation requires a real static page served by Neocities, or a real shared viewer page with an ID in its URL. Do not assume arbitrary SPA paths are rewritten to `index.html`. If new character routes must be generated, generate static HTML from one template; no manual per-character code. **V1-05:** one real static page per world; 119 old links rewritten. |
 | SITE-07 | P / P0 | Provide local loading, missing-data, unknown-character and fetch-error states. An existing character with no recorded relatives renders their own card or an explicit empty-family state, not an unrelated tree. Failure must not break the surrounding character page. |
 | SITE-08 | P / P1 | Integrate the dedicated tree page without conflicting with existing site styles, navigation or page layout. Use scoped CSS, a correctly sized responsive container and a mobile-friendly pan/zoom interaction. |
 | SITE-09 | P / P0 | All affected character views consume one published genealogy dataset or deterministic projections generated from it. No duplicated hand-maintained per-character family JSON. |
@@ -232,7 +234,7 @@ The same script reads the current URL, resolves the character ID, loads and vali
 |---|---|---|
 | FOCUS-01 | C / P0 | Every character with a valid route can open their own family tree by navigating to that route. The viewer selects the family automatically. |
 | FOCUS-02 | P / P0 | Resolve the focal character by stable ID, then derive the visible family from the canonical graph. Do not mutate the shared data or create duplicate character records. Exclude unrelated disconnected components. |
-| FOCUS-03 | C/P / P0 | Support configurable generation depth in the first release. The focal person remains visible and unrelated components are excluded. The exact depth defaults, bounds, controls and collateral-relative policy are proposed below and remain open (DEC-12). |
+| FOCUS-03 | C/P / P0 | Support configurable generation depth in the first release. The focal person remains visible and unrelated components are excluded. The exact depth defaults, bounds, controls and collateral-relative policy are proposed below and remain open (DEC-12). **V1-03:** default depth 2, range 0 to 5, collateral relatives appear. |
 | FOCUS-04 | P / P1 | Clearly identify the focal character, preserve valid relationship junctions and fit the resulting view. A focal change does not rewrite canonical positions or topology. |
 | FOCUS-05 | P / P1 | Where a displayed relative has a valid public profile route, allow navigation to that character's page. Unknown placeholders without routes remain non-links. Exact gesture is open. |
 | FOCUS-06 | P / P0 | Keep projection, layout and collapse separate. A viewer's temporary collapse state must not change the editor's master graph or hide the focal character on initial load. |
@@ -250,7 +252,7 @@ The same script reads the current URL, resolves the character ID, loads and vali
 | EDIT-03 | P / P0 | Support stable character IDs and profile-route mapping, names and portraits, as well as the established relationship creation, detach, deletion and relayout actions. Validate uniqueness and references before export. |
 | EDIT-04 | P / P0 | Export a complete, validated JSON dataset compatible with the public viewer. Import it into a fresh editor session without loss of relationships or presentation state. Preview a selected character using the same projection/rendering rules as the public viewer. |
 | EDIT-05 | C/P / P0 | Export the complete updated genealogy JSON and manually upload/replace the published file on Neocities. Keep edits in browser memory (optional local draft storage). The viewer reflects the new data after publication and cache refresh. No direct save to Neocities or automatic publication in MVP. |
-| EDIT-06 | P / P0 | The public viewer exposes no data-mutation or publication controls. A hidden/unlinked editor URL is not authentication; do not embed Neocities credentials or API tokens in client code. If editor access must be private, select an access-controlled host; a public static editor is acceptable only with explicit approval. Do not publish private drafts or unpublished genealogy as bundled assets (DEC-13). |
+| EDIT-06 | P / P0 | The public viewer exposes no data-mutation or publication controls. A hidden/unlinked editor URL is not authentication; do not embed Neocities credentials or API tokens in client code. If editor access must be private, select an access-controlled host; a public static editor is acceptable only with explicit approval. Do not publish private drafts or unpublished genealogy as bundled assets (DEC-13). **V1-04:** public editor acceptable, no access control. |
 | EDIT-07 | P / P1 | Provide a character lookup/select control for editing and focal preview, plus clear unsaved-change/export status. Search here is an editor-specific convenience, not a requirement for general site search. |
 | EDIT-08 | P / P0 | Hosted editor works from a static project subpath, supports local file import and download without a backend or cross-origin fetch, and does not transmit imported drafts. If optional loading from Neocities is added, verify CORS and error handling. Resolve published portrait references against the OTEP asset origin rather than the editor host; any new external image assets must be published separately or represented portably in JSON. |
 | EDIT-09 | P / P1 | Document the maintainer workflow: obtain latest published JSON, import, edit, preview, export, back up previous published file, manually upload, verify affected pages. Coordinate concurrent maintainers manually; stale exports must not silently be treated as merged changes. |
@@ -290,7 +292,7 @@ The dot is a union junction, not a person. In view mode it becomes an invisible 
 | GEO-02 | C / P0 | For a normally arranged pair, the child drop originates at the exact midpoint of the partner connection. The union junction sits on that connector. Manual overrides are governed by DEC-01. |
 | GEO-03 | C / P0 | One child should have a straight vertical connection from its union in a feasible auto-layout. Avoid unnecessary bends caused by inconsistent x coordinates. |
 | GEO-04 | C / P0 | Multiple children of one union share a sibling bus with individual drops to the children. Distinct unions have distinct buses. |
-| GEO-05 | C / P0 | Lines stay connected to their intended endpoints while moving any person, child or union. No floating segments, offsets, ghost paths, or gaps. |
+| GEO-05 | C / P0 | Lines stay connected to their intended endpoints while moving any person, child or union. No floating segments, offsets, ghost paths, or gaps. **V1-01:** v1 has no dragging; lines must stay connected after layout, collapse and depth changes. |
 | GEO-06 | C/P / P0 | A partnership connector should be visually unambiguous; avoid running through unrelated cards or making them look like partners. Route around intervening cards where possible. |
 | GEO-07 | P / P0 | Use a single geometry calculation per union for its partner connector and child bus; all segments use the same current anchor coordinates. Deduplicate shared segments. |
 | GEO-08 | P / P0 | For off-center children or manually displaced unions, extend the shared bus to include the union x coordinate and every visible child's x coordinate, including the single-child case. If the union lies outside the partner span, route a connected extension or an orthogonal detour. |
@@ -313,7 +315,7 @@ This strategy addresses two concrete bugs visible in the earlier code: the partn
 
 | ID | Status / priority | Requirement and acceptance criteria |
 |---|---|---|
-| LAY-01 | C / P0 | Provide an explicit Relayout action that arranges the graph top-to-bottom by generations. Manual movement remains possible. |
+| LAY-01 | C / P0 | Provide an explicit Relayout action that arranges the graph top-to-bottom by generations. Manual movement remains possible. **V1-01:** v1 lays out automatically after every change; manual positions deferred. |
 | LAY-02 | C / P0 | Relayout must not automatically move newly added or disconnected families to the first generation of the main family. Preserve their approximate vertical placement / independent generation context. |
 | LAY-03 | C / P0 | Place partners together when possible, including Unknown partners, so the relationship is clear. Do not insert an unrelated person between a couple just because all are root nodes. |
 | LAY-04 | C / P0 | Center union junctions between partners in auto-layout and align a single child vertically beneath the junction when feasible. For siblings, aim for a centered group and balanced bus. |
@@ -577,6 +579,8 @@ Geometry unit tests should assert endpoint equality within a documented numeric 
 
 ## 10. Implementation roadmap and scope of work (proposed)
 
+> **Superseded for delivery by [docs/PLAN.md](../PLAN.md)** (milestones and issues). The table below is kept as background; its drag-related exit criteria are deferred by V1-01.
+
 | Phase | Deliverables | Exit criteria |
 |---|---|---|
 | 0. Specification and technical spike | Review DEC-01–15; inspect existing site templates and URL conventions; freeze core requirements; compare library candidates using F03/F05/F06/F10/F12; document chosen architecture. | Core semantics agreed; candidate demonstrates necessary interaction/geometry or a viable adapter strategy. |
@@ -604,21 +608,21 @@ These are not blockers to documenting the project. Open details should be resolv
 
 | ID | Decision | Suggested default / rationale |
 |---|---|---|
-| DEC-01 | Manual union dragging vs exact midpoint | Preserve the explicit request that unions are draggable. Center by default and on Relayout; manual dragging overrides position and routing follows it. Decide whether subsequent partner movement preserves offset or re-centers. Earlier assistant suggestions to disable dragging conflict with the explicit user decision and are not adopted. |
-| DEC-02 | Handle design | Replace two bottom mate dots with one intuitive bidirectional partnership control; retain a top child-attachment handle and union child handle. Decide side/bottom/hover placement and visual treatment using a small UI prototype. |
-| DEC-03 | Toolbar vs drag workflow | Support drag-to-connect as primary; optionally retain two-person selection → Make union and Add child buttons from the separate React chat as accessible alternatives. |
-| DEC-04 | Deletion and parent reassignment | Deleting a union keeps people and removes its links (confirmed). For deleting a person, propose removing incident unions/links but never recursively deleting relatives; confirm whether to substitute Unknown instead. Reject a second parent union unless the user explicitly detaches/reassigns. Decide whether individual partner links can be deleted independently. |
-| DEC-05 | Shared/nested collapse | Proposed strict descendant hiding: any collapsed ancestor hides all its descendants even if another visible path exists. Preserve nested flags; do not hide unrelated spouses merely because their partner is hidden. Hide incomplete unions to prevent orphan lines. Alternative is reachability-based visibility; user has not decided shared-path cases. |
-| DEC-06 | View-mode interaction | Keep navigation and optionally allow collapse/expand as presentation-only actions, but no graph mutations. Confirm whether collapse is available and whether toolbar/inspector are hidden entirely. |
-| DEC-07 | Persistence and sharing | JSON import/export, default seed, static Neocities hosting and manual publication are confirmed. Local draft recovery and any shared draft storage remain optional/open. Direct publication is out of MVP scope. |
-| DEC-08 | Schema/migration and image storage | Decide whether to support old React Flow `{nodes, edges}` snapshots, embedded data URLs vs asset references, and maximum image size. Propose a versioned canonical schema and explicit migration if old data must be retained. |
-| DEC-09 | Layout control | Decide relayout scope (whole graph, selected component, visible branches), whether users can pin generation/position, and what to do with hidden nodes. Propose layout of all canonical nodes while preserving component anchors, with visibility applied afterward. |
-| DEC-10 | Technology and scale | Choose renderer/layout engine after spike; agree representative graph sizes, target browsers and performance goals. Plain JS preferred, React Flow not mandatory; all deployed code must run as static browser assets. |
-| DEC-11 | Relationship semantics beyond biological parent pairs | Decide whether adoption, former partners, non-parent partners, multiple unions for the same pair, or relationship colors/types are needed. Reference images show different line colors, but no explicit request establishes their semantics. Keep these outside initial scope until confirmed. |
-| DEC-12 | Family projection scope | **Confirmed direction:** configurable generation depth first, close relatives with expandable branches later; order may reverse if easier. **Open:** exact depth semantics, defaults, controls and collateral/partner inclusion. See §3.7. |
-| DEC-13 | Editor access and publication | **Confirmed:** maintainer-oriented editor, preferably free browser hosting to avoid local setup; manual JSON upload to Neocities. **Proposed:** GitHub Pages with client-only file import/export and local fallback. **Open:** whether editor URL must be access-controlled, provider and approval for public hosting. No direct publishing. |
-| DEC-14 | URL contract and template integration | **Confirmed:** separate character-specific family-tree page. **Proposed:** one static `/family-tree/index.html?character=char1` page; generated clean paths are an alternative. **Open:** exact URL syntax, profile link integration and character registry mapping; inspect existing site before freezing. |
-| DEC-15 | Single-parent relationships | The earlier v0.1 baseline states exactly two parents via a union. Related project history also describes direct single-parent child links. This conflict is not resolved by the site-integration update; confirm whether both models must be supported or whether Unknown placeholders are mandatory before freezing DOM-01 and the schema. |
+| DEC-01 | Manual union dragging vs exact midpoint | Preserve the explicit request that unions are draggable. Center by default and on Relayout; manual dragging overrides position and routing follows it. Decide whether subsequent partner movement preserves offset or re-centers. Earlier assistant suggestions to disable dragging conflict with the explicit user decision and are not adopted. **v1 status: Deferred to Later by V1-01.** |
+| DEC-02 | Handle design | Replace two bottom mate dots with one intuitive bidirectional partnership control; retain a top child-attachment handle and union child handle. Decide side/bottom/hover placement and visual treatment using a small UI prototype. **v1 status: Deferred to Later by V1-01.** |
+| DEC-03 | Toolbar vs drag workflow | Support drag-to-connect as primary; optionally retain two-person selection → Make union and Add child buttons from the separate React chat as accessible alternatives. **v1 status: Resolved by V1-01: editor controls in v1, drag later.** |
+| DEC-04 | Deletion and parent reassignment | Deleting a union keeps people and removes its links (confirmed). For deleting a person, propose removing incident unions/links but never recursively deleting relatives; confirm whether to substitute Unknown instead. Reject a second parent union unless the user explicitly detaches/reassigns. Decide whether individual partner links can be deleted independently. **v1 status: Resolved by V1-06.** |
+| DEC-05 | Shared/nested collapse | Proposed strict descendant hiding: any collapsed ancestor hides all its descendants even if another visible path exists. Preserve nested flags; do not hide unrelated spouses merely because their partner is hidden. Hide incomplete unions to prevent orphan lines. Alternative is reachability-based visibility; user has not decided shared-path cases. **v1 status: Resolved by V1-07.** |
+| DEC-06 | View-mode interaction | Keep navigation and optionally allow collapse/expand as presentation-only actions, but no graph mutations. Confirm whether collapse is available and whether toolbar/inspector are hidden entirely. **v1 status: Resolved by V1-08.** |
+| DEC-07 | Persistence and sharing | JSON import/export, default seed, static Neocities hosting and manual publication are confirmed. Local draft recovery and any shared draft storage remain optional/open. Direct publication is out of MVP scope. **v1 status: Resolved by V1-10 (manual publish = commit genealogy.json to otwip).** |
+| DEC-08 | Schema/migration and image storage | Decide whether to support old React Flow `{nodes, edges}` snapshots, embedded data URLs vs asset references, and maximum image size. Propose a versioned canonical schema and explicit migration if old data must be retained. **v1 status: Open.** |
+| DEC-09 | Layout control | Decide relayout scope (whole graph, selected component, visible branches), whether users can pin generation/position, and what to do with hidden nodes. Propose layout of all canonical nodes while preserving component anchors, with visibility applied afterward. **v1 status: Resolved for v1 by V1-01: whole projection is laid out automatically.** |
+| DEC-10 | Technology and scale | Choose renderer/layout engine after spike; agree representative graph sizes, target browsers and performance goals. Plain JS preferred, React Flow not mandatory; all deployed code must run as static browser assets. **v1 status: Resolved by V1-11: choose by a short trial (plain JS + SVG vs React Flow bundle).** |
+| DEC-11 | Relationship semantics beyond biological parent pairs | Decide whether adoption, former partners, non-parent partners, multiple unions for the same pair, or relationship colors/types are needed. Reference images show different line colors, but no explicit request establishes their semantics. Keep these outside initial scope until confirmed. **v1 status: Partly resolved by V1-09: birth parents only in v1; adoption is a confirmed Later requirement.** |
+| DEC-12 | Family projection scope | **Confirmed direction:** configurable generation depth first, close relatives with expandable branches later; order may reverse if easier. **Open:** exact depth semantics, defaults, controls and collateral/partner inclusion. See §3.7. **v1 status: Resolved by V1-03.** |
+| DEC-13 | Editor access and publication | **Confirmed:** maintainer-oriented editor, preferably free browser hosting to avoid local setup; manual JSON upload to Neocities. **Proposed:** GitHub Pages with client-only file import/export and local fallback. **Open:** whether editor URL must be access-controlled, provider and approval for public hosting. No direct publishing. **v1 status: Resolved by V1-04.** |
+| DEC-14 | URL contract and template integration | **Confirmed:** separate character-specific family-tree page. **Proposed:** one static `/family-tree/index.html?character=char1` page; generated clean paths are an alternative. **Open:** exact URL syntax, profile link integration and character registry mapping; inspect existing site before freezing. **v1 status: Resolved by V1-05.** |
+| DEC-15 | Single-parent relationships | The earlier v0.1 baseline states exactly two parents via a union. Related project history also describes direct single-parent child links. This conflict is not resolved by the site-integration update; confirm whether both models must be supported or whether Unknown placeholders are mandatory before freezing DOM-01 and the schema. **v1 status: Resolved by V1-02.** |
 
 ## 12. Source traceability and limitations
 
