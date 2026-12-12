@@ -4,7 +4,13 @@ Family tree viewer and editor for the OTEP fan site (Neocities, synced from `tai
 
 - **Viewer:** one page per world, `/epilogue/bloodlines.html?c=<id>` and `/prologue/bloodlines.html?c=<id>`, optional `&depth=0..5` (default 2). Built to static files and copied into `otwip/site/`.
 - **Editor:** a static page for maintainers (GitHub Pages), loads and exports the whole `genealogy.json`.
-- **v1 scope:** fixed cards with auto-layout (no dragging), birth parents only. See [docs/v1-decisions.md](docs/v1-decisions.md).
+- **v1 scope:** fixed cards with auto-layout (no dragging), birth parents only. See [docs/specs/v1-decisions.md](docs/specs/v1-decisions.md).
+
+## Specs and plan
+
+- [Technical spec](docs/specs/technical-spec.md) (source of truth) and [v1 decisions](docs/specs/v1-decisions.md)
+- [Delivery plan and milestones](docs/PLAN.md), tracked in [GitHub milestones](https://github.com/taivy/otep-family-tree/milestones)
+- [Workflow](docs/WORKFLOW.md): spec change, issue, one PR per issue
 
 ## Status
 
