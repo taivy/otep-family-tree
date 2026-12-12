@@ -77,13 +77,23 @@ test('collapse hides descendants across all unions, keeps person, partners and u
 });
 
 test('strict collapse: a shared descendant hides even if another line is expanded', () => {
-  const view = projectFamily(sharedAncestryFixture(), 'fern', 2);
+  // Fern's whole family, viewed as if Oak (Willow's parent) were the focal character.
+  const view = { ...projectFamily(sharedAncestryFixture(), 'fern', 2), focalId: 'oak' };
   const collapsed = applyCollapse(view, ['granny']);
   const shown = ids(collapsed);
   assert.ok(!shown.includes('rowan'));
   assert.ok(!shown.includes('fern'), 'Fern hides although Willow\'s side is expanded');
   assert.ok(shown.includes('willow'));
   assert.ok(!collapsed.unions.some((u) => u.id === 'u-c'), 'no union with a hidden partner');
+});
+
+test('the focal character stays visible when their ancestor is collapsed', () => {
+  const view = projectFamily(depthFixture(), 'focal', 2);
+  const collapsed = applyCollapse(view, ['ga']);
+  const shown = ids(collapsed);
+  assert.ok(shown.includes('focal'));
+  assert.ok(!shown.includes('parenta') && !shown.includes('sib'), 'other descendants of ga hide');
+  assert.ok(!shown.includes('kid'), 'focal\'s own descendants still follow the strict rule');
 });
 
 test('expanding again restores the view exactly', () => {

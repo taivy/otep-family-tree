@@ -66,6 +66,8 @@ export function projectFamily(doc, focalId, depth = DEFAULT_DEPTH) {
  * Apply collapse flags to a view. Strict rule (V1-07): every descendant of a
  * collapsed person is hidden, even if another expanded line also leads to them.
  * The collapsed person, their partners and their own unions stay visible.
+ * The focal character's card always stays visible, even when an ancestor of
+ * theirs is collapsed (their own descendants still follow the strict rule).
  * Partners who were shown only because of a now-hidden relative are hidden too,
  * so no card is left floating without a line.
  *
@@ -87,6 +89,7 @@ export function applyCollapse(view, collapsedIds) {
     const below = walk([id], Infinity, (x) => childrenOf.get(x) ?? []);
     for (const desc of below.keys()) if (desc !== id) hidden.add(desc);
   }
+  hidden.delete(view.focalId);
 
   // Hide in-laws whose every shown union now has a hidden partner.
   for (const p of view.people) {
