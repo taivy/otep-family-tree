@@ -40,7 +40,7 @@ Unique ids; unions of two distinct existing people; one union per pair; at most 
 
 ## Family view
 
-For focal character F and depth d, a blood relative is shown if some ancestor (or F) at most d generations up has them at most d generations down. Depth 1 shows parents, siblings and children; depth 2 adds grandparents, aunts/uncles, cousins, nieces/nephews and grandchildren. Partners of shown relatives are added so every couple is complete. Collapse is strict: a collapsed person's descendants all hide, even if another line reaches them.
+For focal character F and depth d, a blood relative is shown if some ancestor (or F) at most d generations up has them at most d generations down. Depth 1 shows parents, siblings and children; depth 2 adds grandparents, aunts/uncles, cousins, nieces/nephews and grandchildren. Partners of shown relatives are added so every couple is complete. Collapse is strict: a collapsed person's descendants all hide, even if another line reaches them. The focal character's card always stays visible.
 
 ## Development
 
