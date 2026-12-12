@@ -32,7 +32,7 @@ A renderer is chosen by trial, and any family view lays out and draws cleanly.
 
 | Issue | Task | Spec |
 |---|---|---|
-| [#4](https://github.com/taivy/otep-family-tree/issues/4) | Renderer trial: plain JS + SVG vs React Flow bundle | §6.2 Technology direction, DEC-10; V1-11 |
+| [#4](https://github.com/taivy/otep-family-tree/issues/4) | Renderer trial: compare the §6.2 candidates on the §9 hard cases | §6.2 Technology direction, DEC-10; V1-11 |
 | [#5](https://github.com/taivy/otep-family-tree/issues/5) | Auto-layout: generations, partners together, separate families | §5.1–5.2 LAY-02–07; V1-01 |
 | [#6](https://github.com/taivy/otep-family-tree/issues/6) | Relationship lines: partner connector, union dot, sibling bus | §4.1–4.3 GEO-01–04, GEO-06–10 |
 | [#7](https://github.com/taivy/otep-family-tree/issues/7) | Layout and geometry test fixtures and visual checks | §9.1 fixtures F01–F15, §9.2 T08/T09/T14–T17 |
