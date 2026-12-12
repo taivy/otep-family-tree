@@ -10,7 +10,7 @@ Date: 2026-12-10. Decided by Polina. These override the matching open decisions 
 | V1-04 | Editor hosting | A public editor (e.g. GitHub Pages) is acceptable; no access control needed. | DEC-13, EDIT-06 |
 | V1-05 | URL contract | One tree page per world: `/epilogue/bloodlines.html?c=<id>` and `/prologue/bloodlines.html?c=<id>`. The 119 existing links of the form `/<world>/bloodlines/<name>.html` will be rewritten to this form. | DEC-14, SITE-03/04/06 |
 | V1-06 | Delete person | Deleting a person deletes the person and their union(s), if any. Children survive without that parentage. | DEC-04 |
-| V1-07 | Shared descendants | Strict collapse: a descendant hides whenever any collapsed ancestor covers them, even if another expanded line reaches them. | DEC-05, COL-07 |
+| V1-07 | Shared descendants | Strict collapse: a descendant hides whenever any collapsed ancestor covers them, even if another expanded line reaches them. Exception: the focal character's card always stays visible. | DEC-05, COL-07 |
 | V1-08 | Viewer collapse | Collapse/expand is available in the public viewer (presentation only). | DEC-06, VIEW-03 |
 | V1-09 | Relationship types | v1 shows birth parents only. **Adoptive relationships are a confirmed later requirement** (e.g. Foxglove's adopted child Apple, ex-adoptive father Rhyolite) and must be added in a later version. | DEC-11 (partially) |
 | V1-10 | Hosting and publishing | Neocities free plan; `.json` and `.js` uploads are allowed. The site repo (github.com/taivy/otwip) syncs `site/` to Neocities on push to main and every 30 minutes, so committing the data file publishes it. | EDIT-05, DEC-07 |

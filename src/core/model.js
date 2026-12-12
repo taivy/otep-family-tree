@@ -2,7 +2,7 @@
 //
 // The document stores facts once: people, and unions of exactly two partners
 // with their birth children. v1 has no stored positions (auto-layout only) and
-// birth parentage only; adoptive links are a later requirement (docs/v1-decisions.md, V1-09).
+// birth parentage only; adoptive links are a later requirement (docs/specs/v1-decisions.md, V1-09).
 
 /**
  * @typedef {'prologue' | 'epilogue'} World
