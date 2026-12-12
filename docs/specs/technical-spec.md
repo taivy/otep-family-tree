@@ -427,7 +427,7 @@ Candidates discussed previously or suggested for evaluation (not verified for cu
 | ELK.js + vanilla JS/SVG | Layered layout with full control of rendering; cost of custom family-aware constraints and interaction layer. |
 | React Flow | Existing interaction primitives and controlled state; custom family-aware layout and routing still required. |
 
-> **V1-11:** four candidates go into the trial (issue #4). **BALKAN FamilyTreeJS is dropped** (Polina, 2026-12-12): it needs a paid license. React Flow is acceptable only as a static bundle. GoJS carries a vendor license rather than an open-source one, so the trial checks first whether a free fan site can use it without fees or watermarks; family-chart (ISC), ELK.js (EPL-2.0) and React Flow (MIT) are open source. Since v1 has no dragging (V1-01), drag support is not a v1 criterion.
+> **V1-11:** three candidates go into the trial (issue #4): family-chart (ISC), ELK.js + vanilla SVG (EPL-2.0) and React Flow (MIT), all open source. **BALKAN FamilyTreeJS and GoJS are dropped** (Polina, 2026-12-12): they need a license. React Flow is acceptable only as a static bundle. Since v1 has no dragging (V1-01), drag support is not a v1 criterion.
 
 Run a small proof of concept with the hard cases in §9 before selecting a library. Evaluate support for editing, topology, exact junctions, collapse, view mode, JSON, drag updates, licensing and maintainability. No external research or library benchmarking was performed for this consolidation.
 
