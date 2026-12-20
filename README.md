@@ -15,7 +15,8 @@ Family tree viewer and editor for the OTEP fan site (Neocities, synced from `tai
 ## Status
 
 - [x] Data core (`src/core/`): format, validation, editing operations, generation-depth view, collapse, JSON import/export, URL resolution
-- [ ] Layout and drawing
+- [x] Auto-layout (`src/layout/`): generations, partners together, parents centred over children, separate families ([how it works](docs/specs/decisions/auto-layout.md))
+- [ ] Relationship lines and drawing
 - [ ] Viewer page
 - [ ] Editor
 
@@ -51,7 +52,9 @@ For focal character F and depth d, a blood relative is shown if some ancestor (o
 ## Development
 
 ```sh
+npm install
 npm test
+npm run layout:preview   # PNGs of the layout fixtures in dist/layout-preview (needs Playwright)
 ```
 
-No dependencies; Node 20+.
+One runtime dependency, [elkjs](https://github.com/kieler/elkjs) (EPL-2.0), for layering and row order; Node 20+.
