@@ -1,7 +1,7 @@
 # Family Tree Builder — Technical Specification
 
-**Version:** 0.4.0 · v1 baseline (decisions folded in)  
-**Date:** 2026-12-12  
+**Version:** 0.4.1 · v1 baseline (decisions folded in)  
+**Date:** 2026-12-20  
 **Approach:** Specification-Driven Development (SDD)  
 **Target:** Reusable OTEP fan-site family tree viewer and dedicated genealogy editor, compatible with static Neocities hosting
 
@@ -316,13 +316,13 @@ This strategy addresses two concrete bugs visible in the earlier code: the partn
 | ID | Status / priority | Requirement and acceptance criteria |
 |---|---|---|
 | LAY-01 | C / P0 | Provide an explicit Relayout action that arranges the graph top-to-bottom by generations. Manual movement remains possible. **V1-01:** v1 lays out automatically after every change; manual positions deferred. |
-| LAY-02 | C / P0 | Relayout must not automatically move newly added or disconnected families to the first generation of the main family. Preserve their approximate vertical placement / independent generation context. |
+| LAY-02 | C / P0 | Relayout must not automatically move newly added or disconnected families to the first generation of the main family. Preserve their approximate vertical placement / independent generation context. **v1 (#5):** no stored positions, so each connected component is ranked on its own (its oldest generation is its own first row) and gets its own region; components are packed side by side in document order, so a newly added family goes after the existing ones. |
 | LAY-03 | C / P0 | Place partners together when possible, including Unknown partners, so the relationship is clear. Do not insert an unrelated person between a couple just because all are root nodes. |
-| LAY-04 | C / P0 | Center union junctions between partners in auto-layout and align a single child vertically beneath the junction when feasible. For siblings, aim for a centered group and balanced bus. |
+| LAY-04 | C / P0 | Center union junctions between partners in auto-layout and align a single child vertically beneath the junction when feasible. For siblings, aim for a centered group and balanced bus. **#5:** partners may sit further apart than the normal gap (a longer partner line) when that is what lets their union sit over its children. |
 | LAY-05 | P / P0 | Avoid card overlap, reserve space for relationship lines and maintain adequate generation/column gaps. Support arbitrary valid graphs, including multiple unions per person and shared ancestors. |
 | LAY-06 | P / P0 | Compute ancestry ranks from parent people through their union, not from the union as a separate root or generation. A child is below both parents in an automatically arranged graph. |
 | LAY-07 | P / P1 | Layout should be deterministic for the same graph, positions and settings; repeated relayout should not cause unnecessary rearrangement. Layout never modifies relationships. |
-| LAY-08 | O / P1 | Decide whether relayout operates on all components or only selected/visible ones, and how to handle collapsed branches and manual generation overrides (DEC-09). |
+| LAY-08 | O / P1 | Decide whether relayout operates on all components or only selected/visible ones, and how to handle collapsed branches and manual generation overrides (DEC-09). **v1 (#5):** layout runs on exactly the document it is given: the viewer's depth-projected, collapsed view, or the editor's whole world. Hidden people take no space. No manual overrides (V1-01). |
 
 ### 5.2 Proposed algorithm and constraints
 
@@ -333,6 +333,8 @@ This strategy addresses two concrete bugs visible in the earlier code: the partn
 - Resolve collisions and route edges. In conflicts, prioritize valid relationships and no overlaps over exact symmetry. Record any compromise in the layout result or diagnostics.
 
 This is a design direction, not a chosen layout algorithm. A layered graph engine such as ELK may be useful, but a generic engine alone may not understand partner adjacency, union centering or independent component anchors. Do not reuse a recursive tree-width algorithm as a universal solution without demonstrating support for shared nodes and multiple partners. Test candidate engines against the same fixtures before committing.
+
+> **Chosen for v1 (#5, `src/layout/`):** partner blocks; ranks by ELK network-simplex layering on the blocks; row order by ELK crossing minimisation, with one waypoint per row for lines that skip a generation; then **one** weighted least-squares placement for the whole component (union over the middle of its children ≫ children lean towards their union > couples close up > rows close up), with no-overlap gaps as hard constraints, solved exactly. Couple orientation is chosen on the placed result: fewest sibling buses over non-children (GEO-06), then lowest objective. Compromises (e.g. a partner ring whose union cannot sit side by side) are reported in the layout's `notes`. Details: [decisions/auto-layout.md](decisions/auto-layout.md).
 
 ## 6. High-level architecture (proposed)
 

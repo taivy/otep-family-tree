@@ -5,9 +5,13 @@
   "description": "Family tree viewer and editor for the OTEP fan site",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "layout:preview": "node tools/layout-preview.js"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "elkjs": "^0.12.2"
   }
 }
