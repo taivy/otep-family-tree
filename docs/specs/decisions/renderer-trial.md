@@ -1,6 +1,6 @@
 # Renderer trial (issue #4)
 
-Status: **proposed, waiting for Polina's pick.** Date: 2026-12-12. Spec: §6.2, §9.1, DEC-10; V1-01, V1-03, V1-07, V1-11.
+Status: **decided: ELK.js + plain SVG** (Polina, 2026-12-20; V1-12). Date: 2026-12-12. Spec: §6.2, §9.1, DEC-10; V1-01, V1-03, V1-07, V1-11.
 
 ## What was tried
 
@@ -87,4 +87,8 @@ Plain ELK knows nothing about families, so the trial adds these steps (`trial/sr
 
 ## Decision
 
-_To be filled in when Polina picks; then a V1-12 row goes into v1-decisions.md and §6.2 gets a note._
+**ELK.js + plain SVG**, chosen by Polina on 2026-12-20 and recorded as V1-12 in [v1-decisions.md](../v1-decisions.md), with a note under §6.2.
+
+- Layout: ELK layered, with our own family steps on top. The trial's chained correction passes are a proof of concept. #5 replaces them with one placement step that balances all the rules together.
+- Drawing: our own SVG cards and pedigree connectors (#6). Pan and zoom may use d3-zoom (about 15 KB), the useful part of D3 here; D3's tree layout does not fit two-parent families.
+- React Flow is not used in v1. If dragging is added later, the editor alone can take it on and keep the layout and geometry.
